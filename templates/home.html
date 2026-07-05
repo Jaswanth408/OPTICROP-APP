@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}OptiCrop — Smart Agricultural Production Optimization{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Field Register No. 01 — Crop Advisory</p>
+    <h1>Read the soil<br>before you plant.</h1>
+    <p class="hero-sub">
+      OptiCrop turns nitrogen, phosphorous, potassium, temperature, humidity, pH
+      and rainfall readings into a single, confident answer: the crop most
+      likely to thrive in that ground, right now.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('findyourcrop') }}" class="btn btn-primary">Find your crop &rarr;</a>
+      <a href="{{ url_for('about') }}" class="btn btn-ghost">How it works</a>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="panel-label">Sample reading</div>
+    <ul class="reading-list">
+      <li><span>N</span><b>84</b><i>kg/ha</i></li>
+      <li><span>P</span><b>48</b><i>kg/ha</i></li>
+      <li><span>K</span><b>44</b><i>kg/ha</i></li>
+      <li><span>Temp</span><b>24.6</b><i>&deg;C</i></li>
+      <li><span>Humidity</span><b>82.4</b><i>%</i></li>
+      <li><span>pH</span><b>6.7</b><i>-</i></li>
+      <li><span>Rainfall</span><b>203</b><i>mm</i></li>
+    </ul>
+    <div class="panel-result">
+      <span class="dot"></span> Best match — <strong>Rice</strong>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <b>22</b>
+    <span>Crops modeled</span>
+  </div>
+  <div class="stat">
+    <b>7</b>
+    <span>Soil &amp; climate parameters</span>
+  </div>
+  <div class="stat">
+    <b>~98%</b>
+    <span>Model accuracy on held-out data</span>
+  </div>
+  <div class="stat">
+    <b>2</b>
+    <span>Algorithms — clustering + classification</span>
+  </div>
+</section>
+
+<section class="workflow">
+  <p class="eyebrow">The pipeline</p>
+  <h2>From raw soil data to a planting decision</h2>
+  <ol class="stage-list">
+    <li>
+      <span class="stage-no">01</span>
+      <div>
+        <h3>Understand the problem</h3>
+        <p>Define the agricultural challenge, gather requirements, and survey existing recommendation approaches.</p>
+      </div>
+    </li>
+    <li>
+      <span class="stage-no">02</span>
+      <div>
+        <h3>Collect &amp; explore data</h3>
+        <p>Load the agricultural dataset and study each feature — nitrogen, phosphorous, potassium, temperature, humidity, pH, rainfall.</p>
+      </div>
+    </li>
+    <li>
+      <span class="stage-no">03</span>
+      <div>
+        <h3>Clean &amp; prepare</h3>
+        <p>Handle nulls and outliers, extract seasonal patterns, and split the data for training and testing.</p>
+      </div>
+    </li>
+    <li>
+      <span class="stage-no">04</span>
+      <div>
+        <h3>Build the model</h3>
+        <p>Cluster similar growing conditions with K-Means, then train a Logistic Regression classifier to predict the best crop.</p>
+      </div>
+    </li>
+    <li>
+      <span class="stage-no">05</span>
+      <div>
+        <h3>Put it in a farmer's hands</h3>
+        <p>Serve the trained model through this web app so anyone can enter field conditions and get a recommendation.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>Have a soil report in hand?</h2>
+    <p>Enter your readings and get a recommended crop in seconds.</p>
+  </div>
+  <a href="{{ url_for('findyourcrop') }}" class="btn btn-primary">Find your crop &rarr;</a>
+</section>
+
+{% endblock %}

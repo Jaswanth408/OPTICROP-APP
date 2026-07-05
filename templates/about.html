@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}About — OptiCrop{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <p class="eyebrow">About the engine</p>
+  <h1>An advisory system built on real growing conditions</h1>
+  <p class="lede">
+    OptiCrop is a machine-learning system that recommends the most suitable
+    crop for a plot of land based on its soil nutrients and local climate.
+    It exists to help farmers, agronomists and agribusiness teams cut
+    guesswork out of crop selection — and reduce the yield loss that comes
+    from planting the wrong crop in the wrong ground.
+  </p>
+</section>
+
+<section class="two-col">
+  <div>
+    <h2>The problem</h2>
+    <p>
+      Farmers routinely choose crops based on habit or tradition rather than
+      what the soil and season actually support. Nitrogen, phosphorous and
+      potassium levels, temperature, humidity, pH and rainfall all shape
+      whether a crop will thrive — and most growers have no fast way to
+      weigh all seven at once.
+    </p>
+  </div>
+  <div>
+    <h2>The approach</h2>
+    <p>
+      OptiCrop learns from a labelled dataset of 22 crops and the conditions
+      they grow best in. K-Means clustering first groups crops that share
+      similar environmental profiles; a Logistic Regression classifier is
+      then trained to map any new set of readings onto the crop most likely
+      to succeed there.
+    </p>
+  </div>
+</section>
+
+<section class="methodology">
+  <p class="eyebrow">Methodology</p>
+  <h2>Five epics, start to finish</h2>
+  <div class="method-grid">
+    <div class="method-card">
+      <span class="method-tag">Epic 1</span>
+      <h3>Define &amp; understand</h3>
+      <p>Identify the agricultural problem, gather business requirements, and survey existing crop-recommendation techniques.</p>
+    </div>
+    <div class="method-card">
+      <span class="method-tag">Epic 2</span>
+      <h3>Collect &amp; analyze</h3>
+      <p>Source the dataset, then run univariate, bivariate and multivariate analysis across all seven features.</p>
+    </div>
+    <div class="method-card">
+      <span class="method-tag">Epic 3</span>
+      <h3>Pre-process</h3>
+      <p>Check for nulls, treat outliers with the IQR method, extract seasonal crop groupings, and split train/test sets.</p>
+    </div>
+    <div class="method-card">
+      <span class="method-tag">Epic 4</span>
+      <h3>Build the model</h3>
+      <p>Cluster growing conditions with K-Means, train a Logistic Regression classifier, evaluate it, and save the best model.</p>
+    </div>
+    <div class="method-card">
+      <span class="method-tag">Epic 5</span>
+      <h3>Ship the app</h3>
+      <p>Wrap the trained model in a Flask backend with an interactive front end — the one you're using right now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="two-col">
+  <div>
+    <h2>Built with</h2>
+    <ul class="stack-list">
+      <li><b>Python</b> — core language for data processing and modeling</li>
+      <li><b>Pandas &amp; NumPy</b> — data loading, cleaning and numerical work</li>
+      <li><b>Scikit-learn</b> — K-Means clustering and Logistic Regression</li>
+      <li><b>Matplotlib &amp; Seaborn</b> — exploratory data visualization</li>
+      <li><b>Flask</b> — serves the trained model as a web application</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Model snapshot</h2>
+    <ul class="stack-list">
+      <li><b>Dataset</b> — 22 crops, 7 environmental features per record</li>
+      <li><b>Classifier</b> — Logistic Regression, evaluated by precision, recall and F1</li>
+      <li><b>Clustering</b> — K-Means with the elbow method choosing cluster count</li>
+      <li><b>Held-out accuracy</b> — roughly 98% on the test split</li>
+      <li><b>Delivery</b> — model serialized with pickle, served through Flask</li>
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

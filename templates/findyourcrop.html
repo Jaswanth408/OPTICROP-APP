@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Find Your Crop — OptiCrop{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <p class="eyebrow">Field instrument</p>
+  <h1>Enter today's readings</h1>
+  <p class="lede">Set each dial to match your soil test and local weather. OptiCrop
+    will match it against 22 crop profiles and return the closest fit.</p>
+</section>
+
+<section class="predict-layout">
+  <form class="dial-panel" method="POST" action="{{ url_for('findyourcrop') }}">
+    {% set fields = [
+      ('N', 'Nitrogen (N)', 'kg/ha', 0, 140, 1, form_values.N if form_values else 90),
+      ('P', 'Phosphorous (P)', 'kg/ha', 5, 145, 1, form_values.P if form_values else 42),
+      ('K', 'Potassium (K)', 'kg/ha', 5, 205, 1, form_values.K if form_values else 43),
+      ('temperature', 'Temperature', '\u00b0C', 8, 45, 0.1, form_values.temperature if form_values else 20.9),
+      ('humidity', 'Humidity', '%', 10, 100, 0.1, form_values.humidity if form_values else 82.0),
+      ('ph', 'Soil pH', '', 3.5, 9.9, 0.1, form_values.ph if form_values else 6.5),
+      ('rainfall', 'Rainfall', 'mm', 20, 300, 1, form_values.rainfall if form_values else 202.9),
+    ] %}
+    {% for key, label, unit, lo, hi, step, val in fields %}
+    <div class="dial-row">
+      <div class="dial-label">
+        <label for="{{ key }}">{{ label }}</label>
+        <span class="dial-value"><b id="{{ key }}_out">{{ val }}</b> {{ unit }}</span>
+      </div>
+      <input
+        type="range" id="{{ key }}" name="{{ key }}"
+        min="{{ lo }}" max="{{ hi }}" step="{{ step }}" value="{{ val }}"
+        oninput="document.getElementById('{{ key }}_out').textContent=this.value">
+      <div class="dial-scale"><span>{{ lo }}</span><span>{{ hi }}</span></div>
+    </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary btn-full">Recommend a crop &rarr;</button>
+  </form>
+
+  <div class="result-panel {{ 'has-result' if prediction else '' }}">
+    {% if prediction %}
+      <div class="result-eyebrow">Recommended crop</div>
+      <div class="result-crop">{{ prediction|capitalize }}</div>
+      {% if confidence %}
+      <div class="result-confidence">
+        <span>Model confidence</span>
+        <div class="conf-bar"><div class="conf-fill" style="width: {{ confidence }}%;"></div></div>
+        <b>{{ confidence }}%</b>
+      </div>
+      {% endif %}
+      {% if alternatives %}
+      <div class="result-alts">
+        <span>Also worth considering</span>
+        <ul>
+          {% for alt, pct in alternatives %}
+          <li>{{ alt|capitalize }} <i>{{ pct }}%</i></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="result-empty">
+        <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <path d="M20 36C20 36 8 28 8 16C8 9 13 4 20 4C27 4 32 9 32 16C32 28 20 36 20 36Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 34V10" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <p>Set your readings and submit to see the recommended crop here.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
